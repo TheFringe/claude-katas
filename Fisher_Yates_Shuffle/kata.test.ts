@@ -19,7 +19,7 @@ describe("Fisher_Yates_Shuffle", () => {
     const input = [1, 2, 3, 4, 5, 6, 7, 8];
     const results = Array.from({ length: 10 }, () => shuffle([...input]));
     const someResultDiffers = results.some(
-      (r) => JSON.stringify(r) !== JSON.stringify(input)
+      (r) => JSON.stringify(r) !== JSON.stringify(input),
     );
     expect(someResultDiffers).toBe(true);
   });
