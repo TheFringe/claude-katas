@@ -43,12 +43,19 @@ describe("LinkedList", () => {
     expect(list.pop()).toBe(1);
   });
 
-  it("pop removes the front value", () => {
+  it("pop exposes the next value", () => {
     const list = new LinkedList<number>();
     list.push(1);
     list.push(2);
     list.pop();
     expect(list.peek()).toBe(1);
+  });
+
+  it("pop decrements the size", () => {
+    const list = new LinkedList<number>();
+    list.push(1);
+    list.push(2);
+    list.pop();
     expect(list.size()).toBe(1);
   });
 

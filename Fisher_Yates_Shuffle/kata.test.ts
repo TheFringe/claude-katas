@@ -15,13 +15,10 @@ describe("Fisher_Yates_Shuffle", () => {
     expect(shuffle(input)).not.toBe(input);
   });
 
-  it("produces different orderings across multiple runs", () => {
-    const input = [1, 2, 3, 4, 5, 6, 7, 8];
-    const results = Array.from({ length: 10 }, () => shuffle([...input]));
-    const someResultDiffers = results.some(
-      (r) => JSON.stringify(r) !== JSON.stringify(input),
-    );
-    expect(someResultDiffers).toBe(true);
+  it("permutes elements according to rng values", () => {
+    // rng always returns 0 → always swaps current index with index 0
+    // [1,2,3]: i=2 swap(2,0)→[3,2,1], i=1 swap(1,0)→[2,3,1]
+    expect(shuffle([1, 2, 3], () => 0)).toEqual([2, 3, 1]);
   });
 
   it("preserves all elements after shuffling", () => {
